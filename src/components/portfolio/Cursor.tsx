@@ -30,12 +30,12 @@ export function Cursor() {
         const target = (e.target as HTMLElement).closest<HTMLElement>("a, button, [data-cursor]")
         const text = target?.dataset.cursor ?? ""
         label.current!.textContent = text
-        const fg = getComputedStyle(document.documentElement).getPropertyValue("--fg-rgb").trim().split(/\s+/).join(",")
+        // Colours live in _cursor.scss (theme tokens); GSAP only animates size.
+        ring.current!.classList.toggle("is-target", Boolean(target))
+        ring.current!.classList.toggle("has-label", Boolean(text))
         gsap.to(ring.current, {
           width: target ? (text ? 96 : 64) : 40,
           height: target ? (text ? 96 : 64) : 40,
-          backgroundColor: text ? "rgba(234, 88, 12, 0.9)" : `rgba(${fg},0)`,
-          borderColor: target ? "rgba(251, 191, 36, 0.9)" : `rgba(${fg},0.5)`,
           duration: 0.35,
         })
         gsap.to(label.current, { autoAlpha: text ? 1 : 0, duration: 0.2 })

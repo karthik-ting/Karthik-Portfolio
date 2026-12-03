@@ -6,11 +6,12 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap"
 export function RollText({
   text,
   className = "",
-  gradient = false,
+  accent = false,
 }: {
   text: string
   className?: string
-  gradient?: boolean
+  /** Paint the rolled-in copy in the accent colour. */
+  accent?: boolean
 }) {
   const ref = useRef<HTMLSpanElement>(null)
 
@@ -57,7 +58,7 @@ export function RollText({
             <span key={i} className="roll-text__mask">
               <span className="roll-inner">
                 {glyph}
-                <span className={`roll-text__copy${gradient ? " roll-text__copy--gradient" : ""}`}>{glyph}</span>
+                <span className={`roll-text__copy${accent ? " roll-text__copy--accent" : ""}`}>{glyph}</span>
               </span>
             </span>
           )

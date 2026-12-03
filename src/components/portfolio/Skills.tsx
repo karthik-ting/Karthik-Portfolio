@@ -15,12 +15,13 @@ function iconFor(name: string) {
 }
 
 const ORBITS = [
-  { title: "Dev Tools", radius: 0.27, color: "#38bdf8", period: 38, dir: 1 },
-  { title: "Languages", radius: 0.44, color: "#fbbf24", period: 54, dir: -1 },
-  { title: "Web & Databases", radius: 0.61, color: "#fb923c", period: 70, dir: 1 },
-  { title: "Data Analytics", radius: 0.78, color: "#f472b6", period: 90, dir: -1 },
+  // Solid palette tokens from _theme.scss (inline styles only, so CSS variables are safe here).
+  { title: "Dev Tools", radius: 0.27, color: "var(--ref-mute)", period: 38, dir: 1 },
+  { title: "Languages", radius: 0.44, color: "var(--ref-bone-2)", period: 54, dir: -1 },
+  { title: "Web & Databases", radius: 0.61, color: "var(--ref-red)", period: 70, dir: 1 },
+  { title: "Data Analytics", radius: 0.78, color: "var(--ref-bone)", period: 90, dir: -1 },
 ]
-const SOFT = { title: "Soft Skills", color: "#a78bfa" }
+const SOFT = { title: "Soft Skills", color: "var(--ref-mute)" }
 const GROUPS = skillClusters.map((c) => ({
   ...c,
   color: ORBITS.find((o) => o.title === c.title)?.color ?? SOFT.color,
@@ -153,7 +154,6 @@ export function Skills() {
         <div className="skills__layout">
           <div className="galaxy" aria-hidden="true">
             <div className="galaxy-tilt">
-              <div className="galaxy__glow" />
 
               <svg className="soft-ring" viewBox="0 0 100 100">
                 <defs>
@@ -176,7 +176,7 @@ export function Skills() {
                   >
                     <div
                       className="orbit"
-                      style={{ borderColor: `${o.color}66` }}
+                      style={{ borderColor: o.color }}
                       data-period={o.period}
                       data-dir={o.dir}
                     >
@@ -199,7 +199,7 @@ export function Skills() {
                             <span className="planet-face">
                               <span
                                 className="planet-bubble"
-                                style={{ borderColor: `${o.color}99`, boxShadow: `0 0 18px ${o.color}40` }}
+                                style={{ borderColor: o.color }}
                               >
                                 {icon ? (
                                   <img

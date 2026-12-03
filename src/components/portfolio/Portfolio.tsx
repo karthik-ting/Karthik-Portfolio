@@ -4,7 +4,6 @@ import { useState } from "react"
 import { gsap, useGSAP, ScrollSmoother, MOTION_OK } from "@/lib/gsap"
 import { Preloader } from "./Preloader"
 import { Cursor } from "./Cursor"
-import { Background } from "./Background"
 import { Nav } from "./Nav"
 import { Hero } from "./Hero"
 import { About } from "./About"
@@ -51,7 +50,6 @@ export function Portfolio() {
       <SmoothScroller ready={ready} />
       <Preloader onReveal={() => setReady(true)} />
       <Cursor />
-      <Background />
       <Nav ready={ready} />
       <BackToTop />
 

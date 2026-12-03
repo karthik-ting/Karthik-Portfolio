@@ -1,13 +1,4 @@
 @use "variables" as *;
 
-@function fade($color, $amount) {
-  @return color-mix(in oklab, #{$color} #{$amount}, transparent);
-}
-
-@function brand-gradient($direction: to right) {
-  @return linear-gradient(#{$direction} in oklab, #{$gold-400}, #{$orange-400}, #{$rose-400});
-}
-
-@function warm-gradient($direction: to right, $from: $gold-400, $to: $orange-400) {
-  @return linear-gradient(#{$direction} in oklab, #{$from}, #{$to});
-}
+// Intentionally empty: the palette is fully opaque (see base/_theme.scss), so the old
+// fade()/gradient helpers were removed. Add pure helpers here if ever needed.

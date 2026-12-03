@@ -29,7 +29,9 @@ h4,
 h5,
 h6 {
   font-size: inherit;
-  font-weight: inherit;
+  @include display;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -39,7 +41,7 @@ a {
 
 b,
 strong {
-  font-weight: bolder;
+  font-weight: 600;
 }
 
 code,

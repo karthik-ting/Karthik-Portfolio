@@ -46,17 +46,9 @@ export function Contact() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="underline-grad" x1="0" x2="1">
-                <stop offset="0%" stopColor="#fbbf24" />
-                <stop offset="50%" stopColor="#fb923c" />
-                <stop offset="100%" stopColor="#fb7185" />
-              </linearGradient>
-            </defs>
             <path
               className="contact-underline"
               d="M2 14 C 60 4, 120 18, 200 10 S 340 4, 398 12"
-              stroke="url(#underline-grad)"
               strokeWidth="3"
               strokeLinecap="round"
             />

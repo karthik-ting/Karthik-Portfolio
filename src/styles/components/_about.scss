@@ -22,60 +22,14 @@
     }
   }
 
-  .code-card {
-    overflow: hidden;
-    border: 1px solid fade($ink, 10%);
-    border-radius: $radius-2xl;
-    background-color: $editor-bg;
-    box-shadow: shadow-2xl(fade($orange-500, 10%));
-
-    .status-dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: $radius-full;
-      background-color: $editor-yellow;
-    }
-
-    .status-compiled {
-      visibility: hidden;
-      position: absolute;
-      right: 0;
-      color: $editor-success;
-    }
-
-    .code-line {
-      display: block;
-      white-space: pre-wrap;
-      overflow-wrap: break-word;
-      padding-left: 2rem;
-      text-indent: -2rem;
-
-      @include up(sm) {
-        white-space: pre;
-        padding-left: 0;
-        text-indent: 0;
-      }
-    }
-  }
-
-  .profile-glow {
-    position: absolute;
-    inset: -1rem;
-    border-radius: 2rem;
-    background-image: linear-gradient(
-      to bottom right in oklab,
-      #{fade($gold-500, 30%)},
-      #{fade($orange-500, 20%)},
-      #{fade($rose-500, 30%)}
-    );
-    filter: blur(40px);
-    pointer-events: none;
+  .about-visual {
+    position: relative;
   }
 
   .profile-card {
     position: relative;
     padding: 1.75rem;
-    @include card($radius-3xl, 90%);
+    @include card($radius-3xl);
 
     @include up(md) {
       padding: 2rem;
@@ -83,20 +37,21 @@
 
     .strength-chip {
       padding: 0.25rem 0.75rem;
-      border: 1px solid fade($orange-400, 30%);
+      border: 1px solid $border-strong;
       border-radius: $radius-full;
-      background-color: fade($orange-500, 10%);
+      background-color: $bg-elevated;
       @include text(sm);
-      color: $orange-300;
+      font-weight: 600;
+      color: $text-primary;
     }
 
     .stack-logo {
       @include center-grid;
       width: 3rem;
       height: 3rem;
-      border: 1px solid fade($ink, 10%);
+      border: 1px solid $border-color;
       border-radius: $radius-xl;
-      background-color: fade($ink, 4%);
+      background-color: $bg-elevated;
     }
 
     .motto-underline {
@@ -106,7 +61,7 @@
       width: 100%;
       height: 2px;
       transform-origin: left;
-      background-image: brand-gradient();
+      background-color: $accent-primary;
     }
   }
 
@@ -147,8 +102,8 @@
     height: 1.25rem;
     border: 4px solid $paper;
     border-radius: $radius-full;
-    background-image: warm-gradient(to bottom right, $gold-400, $rose-400);
-    box-shadow: 0 0 0 2px fade($orange-400, 60%);
+    background-color: $accent-primary;
+    box-shadow: 0 0 0 1px $accent-primary;
 
     @include up(lg) {
       display: block;
@@ -158,11 +113,11 @@
   .pillar-body {
     height: 100%;
     padding: 2rem;
-    @include card($radius-2xl, 60%);
-    @include transition-colors;
+    @include card($radius-2xl);
+    @include transition-colors(300ms);
 
     @include hover {
-      border-color: fade($orange-400, 40%);
+      border-color: $accent-primary;
 
       .pillar-body__icon {
         rotate: -12deg;
@@ -174,76 +129,6 @@
 
 .about__inner {
   @include container($container-6xl);
-}
-
-.about .code-card__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid $editor-border;
-  background-color: $editor-bar;
-}
-
-.about .code-card__light {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: $radius-full;
-}
-
-.about .code-card__light--red {
-  background-color: $editor-red;
-}
-
-.about .code-card__light--yellow {
- background-color: $editor-yellow;
-}
-
-.about .code-card__light--green {
- background-color: $editor-green;
-}
-
-.about .code-card__file {
-  margin-left: 0.75rem;
-  @include mono(xs);
-  color: $editor-muted;
-}
-
-.about .code-card__status {
-  position: relative;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  @include mono(xs);
-  color: $editor-muted;
-}
-
-.about .code-card__code {
-  overflow-x: auto;
-  padding: 1.25rem;
-  font-family: $font-mono;
-  font-size: 12px;
-  line-height: 1.75rem;
-  color: $editor-text;
-
-  @include up(sm) {
-    font-size: 13px;
-  }
-
-  @include up(md) {
-    padding: 1.5rem;
-    font-size: 15px;
-  }
-}
-
-.about .code-card .code-line__num {
-  display: inline-block;
-  width: 1rem;
-  margin-right: 1rem;
-  text-align: right;
-  color: $editor-line-number;
-  user-select: none;
 }
 
 .about__output {
@@ -262,8 +147,8 @@
 
 .about .profile-card__name {
   @include text(2xl);
-  font-weight: 700;
-  letter-spacing: $tracking-tight;
+  @include display($stretch-display, 800);
+  letter-spacing: -0.01em;
 }
 
 .about .profile-card__tagline {
@@ -278,7 +163,7 @@
 }
 
 .about .profile-card__role-text {
-  @include gradient-text;
+  @include accent-text;
 }
 
 .about .profile-card__location {
@@ -289,7 +174,7 @@
   color: $gray-300;
 
   svg {
-    color: $rose-400;
+    color: $accent-primary;
   }
 }
 
@@ -313,6 +198,10 @@
   @include text(lg);
   font-style: italic;
   color: $gray-200;
+}
+
+.about .process-path {
+  stroke: $accent-primary;
 }
 
 .about .process__line {
@@ -346,7 +235,7 @@
 }
 
 .about .pillar-body__icon {
-  color: $orange-400;
+  color: $accent-primary;
   @include transition-transform(500ms);
 }
 
@@ -358,7 +247,8 @@
 .about .pillar-body__title {
   margin-bottom: 0.75rem;
   @include text(2xl);
-  font-weight: 600;
+  @include display($stretch-display, 700);
+  letter-spacing: -0.01em;
 }
 
 .about .pillar-body__text {

@@ -6,7 +6,8 @@ import { gsap, useGSAP, SplitText, MOTION_OK } from "@/lib/gsap"
 import { INITIALS, LOCATION, NAME, TITLE, deviconUrl } from "@/data/portfolio"
 import { SectionHeading } from "./SectionHeading"
 import { AboutStories } from "./AboutStories"
-import { LINES, MOTTO, pillars, stack, strengths } from "./aboutData"
+import { RibbonScene } from "./RibbonScene"
+import { MOTTO, pillars, stack, strengths } from "./aboutData"
 
 export function About() {
   const root = useRef<HTMLElement>(null)
@@ -18,9 +19,8 @@ export function About() {
       mm.add(
         `(min-width: 1024px) and ${MOTION_OK}`,
         () => {
-          const lines = gsap.utils.toArray<HTMLElement>(".code-line")
+          const steps = gsap.utils.toArray<HTMLElement>(".card-step")
 
-          gsap.set(lines, { clipPath: "inset(0% 100% 0% 0%)" })
           gsap.set(".card-step", { autoAlpha: 0, y: 18 })
           gsap.set(".profile-card", { autoAlpha: 0.35, scale: 0.96 })
 
@@ -29,27 +29,23 @@ export function About() {
             scrollTrigger: { trigger: ".about-scene", start: "center center", end: "+=1500", pin: true, scrub: 0.6, anticipatePin: 1 },
           })
 
-          lines.forEach((line, i) => {
-            const chars = Math.max(1, (line.textContent ?? "").length)
-            scene.to(line, { clipPath: "inset(0% 0% 0% 0%)", ease: `steps(${chars})`, duration: chars * 0.028 })
-            if (i === 0) scene.to(".profile-card", { autoAlpha: 1, scale: 1, duration: 0.5 }, "<0.1")
-            scene.to(`.card-step-${i}`, { autoAlpha: 1, y: 0, duration: 0.45 }, "<0.15")
+          scene.to(".profile-card", { autoAlpha: 1, scale: 1, duration: 0.5 })
+          steps.forEach((step, i) => {
+            scene.to(step, { autoAlpha: 1, y: 0, duration: 0.45 }, i === 0 ? "<0.1" : ">0.2")
             if (i === 3) scene.from(".strength-chip", { scale: 0.6, stagger: 0.08, duration: 0.35, ease: "back.out(2)" }, "<")
             if (i === 4)
               scene.from(".stack-logo", { y: 24, rotate: -20, stagger: 0.07, duration: 0.4, ease: "back.out(2)" }, "<")
           })
 
-          scene
-            .to(".status-compiling", { autoAlpha: 0, duration: 0.2 })
-            .to(".status-compiled", { autoAlpha: 1, duration: 0.2 }, "<")
-            .to(".status-dot", { backgroundColor: "#a5e844", duration: 0.2 }, "<")
-            .fromTo(
-              ".profile-glow",
-              { autoAlpha: 0, scale: 0.8 },
-              { autoAlpha: 1, scale: 1, duration: 0.6, ease: "power2.out" },
-              "<",
-            )
-            .from(".motto-underline", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, "<")
+          // The ribbon rolls through its twist as the profile assembles (read by RibbonScene).
+          scene.fromTo(
+            ".about-scene .ribbon",
+            { "--ribbon-progress": 0 },
+            { "--ribbon-progress": 1, ease: "none", duration: scene.duration() },
+            0,
+          )
+
+          scene.from(".motto-underline", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, "<")
 
           SplitText.create(".about-copy", {
             type: "words",
@@ -92,38 +88,11 @@ export function About() {
 
         <div className="about-desktop">
         <div className="about-scene">
-          <div
-            className="code-card"
-            aria-hidden="true"
-          >
-            <div className="code-card__bar">
-              <span className="code-card__light code-card__light--red" />
-              <span className="code-card__light code-card__light--yellow" />
-              <span className="code-card__light code-card__light--green" />
-              <span className="code-card__file">about.cpp</span>
-              <span className="code-card__status">
-                <span className="status-dot" />
-                <span className="status-compiling">Compiling…</span>
-                <span className="status-compiled">Compiled</span>
-              </span>
-            </div>
-            <pre className="code-card__code">
-              <code>
-                {LINES.map((line, i) => (
-                  <span key={i} className="code-line">
-                    <span className="code-line__num">{i + 1}</span>
-                    {line}
-                  </span>
-                ))}
-              </code>
-            </pre>
+          <div className="about-visual">
+            <RibbonScene />
           </div>
 
           <div className="about__output">
-            <div
-              className="profile-glow"
-              aria-hidden="true"
-            />
             <article className="profile-card">
               <div className="card-step card-step-0 profile-card__head">
                 <span className="profile-card__avatar">
@@ -198,17 +167,9 @@ export function About() {
             fill="none"
             aria-hidden="true"
           >
-            <defs>
-              <linearGradient id="process-grad" x1="0" x2="1">
-                <stop offset="0%" stopColor="#fbbf24" />
-                <stop offset="50%" stopColor="#fb923c" />
-                <stop offset="100%" stopColor="#fb7185" />
-              </linearGradient>
-            </defs>
             <path
               className="process-path"
               d="M200 40 C 330 -5, 470 85, 600 40 S 870 -5, 1000 40"
-              stroke="url(#process-grad)"
               strokeWidth="3"
               strokeLinecap="round"
             />

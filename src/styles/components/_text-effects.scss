@@ -5,9 +5,9 @@
   align-items: center;
   gap: 0.25rem;
   font-size: 1.5rem;
-  font-weight: 700;
+  @include display($stretch-headline, 800);
   line-height: $leading-none;
-  letter-spacing: $tracking-tight;
+  letter-spacing: $tracking-display;
 
   @include up(md) {
     font-size: 1.7rem;
@@ -29,7 +29,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: $radius-full;
-    background-image: warm-gradient(to bottom right, $gold-400, $rose-400);
+    background-color: $accent-primary;
   }
 }
 
@@ -54,8 +54,8 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    @include eyebrow(0.35em);
-    color: $orange-400;
+    @include eyebrow;
+    color: $accent-primary;
   }
 
   .heading-lead {
@@ -71,7 +71,7 @@
     display: inline-block;
     vertical-align: top;
     padding-bottom: 0.25rem;
-    @include gradient-text;
+    @include accent-text;
   }
 
   .heading-body {
@@ -86,19 +86,19 @@
 }
 
 .tok-keyword {
-  color: #c792ea;
+  color: $accent-primary;
 }
 .tok-var {
-  color: #fcd34d;
+  color: $accent-secondary;
 }
 .tok-punct {
-  color: #6b7280;
+  color: $text-muted;
 }
 .tok-string {
-  color: $editor-success;
+  color: $accent-secondary;
 }
 .tok-key {
-  color: #fb923c;
+  color: $accent-primary;
 }
 
 .logo__letters {
@@ -119,7 +119,7 @@
   position: absolute;
   left: 0;
   top: calc(100% + 0.22em);
-  @include gradient-text(warm-gradient(to bottom));
+  @include accent-text;
 }
 
 .roll-text__letters {
@@ -137,22 +137,22 @@
   top: 100%;
 }
 
-.roll-text__copy--gradient {
-  @include gradient-text;
+.roll-text__copy--accent {
+  @include accent-text;
 }
 
 .section-heading__rule {
   flex: 1;
   max-width: 12rem;
   height: 1px;
-  background-image: linear-gradient(to right, #{fade($orange-400, 60%)}, transparent);
+  background-color: $border-strong;
 }
 
 .section-heading__title {
   margin-bottom: 1.5rem;
   @include text(4xl);
-  font-weight: 700;
-  letter-spacing: $tracking-tight;
+  @include headline;
+  line-height: 0.98;
 
   @include up(md) {
     @include text(6xl);

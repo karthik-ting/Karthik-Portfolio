@@ -5,8 +5,8 @@
 
   .contact-title {
     @include text(5xl);
-    font-weight: 700;
-    letter-spacing: $tracking-tight;
+    @include headline;
+    line-height: 0.95;
 
     @include up(md) {
       @include text(8xl);
@@ -34,11 +34,10 @@
   @include container($container-2xl);
   overflow: hidden;
   padding: 1.5rem;
-  border: 1px solid fade($ink, 10%);
+  border: 1px solid $border-color;
   border-radius: $radius-3xl;
   background-color: $surface;
   text-align: left;
-  box-shadow: shadow-2xl(fade($paper, 20%));
 
   @include up(md) {
     padding: 2.5rem;
@@ -52,9 +51,9 @@
 .field {
   width: 100%;
   padding-inline: 1rem;
-  border: 1px solid fade($ink, 15%);
+  border: 1px solid $border-strong;
   border-radius: $radius-xl;
-  background-color: $surface-deep;
+  background-color: $bg-primary;
   @include text(base);
   color: $ink;
   outline: none;
@@ -65,15 +64,15 @@
   }
 
   &:focus {
-    border-color: $orange-400;
-    box-shadow: 0 0 0 4px fade($orange-400, 15%);
+    border-color: $accent-primary;
+    box-shadow: 0 0 0 1px $accent-primary;
   }
 }
 
 .site-footer {
   position: relative;
   padding: 2rem $gutter;
-  border-top: 1px solid fade($ink, 10%);
+  border-top: 1px solid $border-color;
 }
 
 .back-to-top {
@@ -85,7 +84,6 @@
   padding: 0.75rem;
   border-radius: $radius-full;
   @include button-primary;
-  box-shadow: shadow-lg();
 }
 
 .contact__inner {
@@ -95,8 +93,8 @@
 
 .contact__eyebrow {
   margin-bottom: 1.5rem;
-  @include eyebrow(0.4em);
-  color: $orange-400;
+  @include eyebrow;
+  color: $accent-primary;
 }
 
 .contact__title-wrap {
@@ -110,6 +108,10 @@
   bottom: -1rem;
   left: 0;
   width: 100%;
+}
+
+.contact .contact-underline {
+  stroke: $accent-primary;
 }
 
 .contact .contact-copy__note {
@@ -138,10 +140,11 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1rem;
-  border: 1px solid fade($ink, 10%);
+  border: 1px solid $border-color;
   border-radius: $radius-full;
   background-color: $surface;
   line-height: $leading-none;
+  font-weight: 600;
   color: $gray-200;
   @include transition-colors;
 
@@ -150,8 +153,8 @@
   }
 
   @include hover {
-    border-color: fade($orange-400, 60%);
-    color: $orange-400;
+    border-color: $accent-primary;
+    color: $accent-primary;
   }
 }
 
@@ -166,12 +169,13 @@
 
 .enquiry__check {
   margin: 0 auto 1rem;
-  color: $orange-400;
+  color: $accent-primary;
 }
 
 .enquiry__sent-title {
   @include text(2xl);
-  font-weight: 600;
+  @include display($stretch-display, 800);
+  letter-spacing: -0.01em;
 }
 
 .enquiry__sent-text {
@@ -181,11 +185,11 @@
 
 .enquiry__again {
   margin-top: 1.5rem;
-  @include eyebrow(0.3em);
-  color: $orange-400;
+  @include eyebrow;
+  color: $accent-primary;
 
   &:hover {
-    color: $rose-400;
+    color: $text-primary;
   }
 }
 
@@ -193,20 +197,20 @@
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 1px;
-  background-image: brand-gradient();
+  height: 2px;
+  background-color: $accent-primary;
 }
 
 .enquiry__head {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid fade($ink, 10%);
+  border-bottom: 1px solid $border-color;
 }
 
 .enquiry__title {
   @include text(2xl);
-  font-weight: 600;
-  letter-spacing: $tracking-tight;
+  @include display($stretch-display, 800);
+  letter-spacing: -0.015em;
 
   @include up(md) {
     @include text(3xl);
@@ -260,7 +264,7 @@
   display: flex;
   flex-direction: column-reverse;
   gap: 1rem;
-  border-top: 1px solid fade($ink, 10%);
+  border-top: 1px solid $border-color;
 
   @include up(sm) {
     flex-direction: row;
@@ -291,19 +295,13 @@
   border-radius: $radius-full;
   @include button-primary;
   @include text(base);
-  box-shadow: shadow-lg(fade($orange-500, 25%));
-  transition: box-shadow $duration $ease;
 
   @include up(sm) {
     width: auto;
   }
 
-  @include hover {
-    box-shadow: shadow-lg(fade($orange-500, 50%));
-  }
-
   &:focus-visible {
-    outline: 2px solid $orange-400;
+    outline: 2px solid $accent-primary;
     outline-offset: 4px;
   }
 
@@ -398,6 +396,6 @@
   @include transition-colors;
 
   @include hover {
-    color: $orange-400;
+    color: $accent-primary;
   }
 }

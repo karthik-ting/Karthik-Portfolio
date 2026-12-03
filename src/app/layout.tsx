@@ -1,17 +1,20 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Rethink_Sans } from "next/font/google";
+import { Archivo, Manrope } from "next/font/google";
 import { asset } from "@/lib/utils";
 import "@/styles/main.scss";
 
-const sans = Rethink_Sans({
-  variable: "--font-sans",
+// Variable Archivo: full weight range plus the width (wdth) axis, driven by `font-stretch` in SCSS.
+const display = Archivo({
+  variable: "--font-display",
+  axes: ["wdth"],
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+// Variable Manrope for body copy, navigation and buttons.
+const sans = Manrope({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0a09",
+  themeColor: "#0c0c0b",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         {children}
         {isVercel && <Analytics />}

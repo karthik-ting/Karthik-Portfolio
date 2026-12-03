@@ -1,15 +1,21 @@
 @use "../abstracts" as *;
 
 body {
-  background-color: $paper;
+  background-color: $bg-primary;
   color: $ink;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+// Reference: .site ::selection { background: var(--red); color: var(--ink) }
 ::selection {
-  background-color: fade($orange-500, 40%);
-  color: $ink;
+  background-color: $accent-primary;
+  color: $accent-contrast;
+}
+
+:focus-visible {
+  outline: 2px solid $focus-outline;
+  outline-offset: 4px;
 }
 

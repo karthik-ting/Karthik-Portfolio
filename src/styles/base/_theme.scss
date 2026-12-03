@@ -1,32 +1,73 @@
+// Palette taken from the :root tokens on dennypratama.com
+// (/_next/static/css/BXWrxH4b.css): --ink, --ink-2, --ink-3, --bone, --bone-2, --mute, --dim, --red.
+// The reference draws hairlines with bone at 14% / 28% alpha (--line, --line-2). Here they are
+// composited onto --ink as solid hex, so every border is an opaque colour.
 :root {
   color-scheme: dark;
-  --fg-rgb: 255 255 255;
 
-  --ink: #fff;
-  --paper: #0c0a09;
-  --surface: #1c1917;
-  --surface-deep: #0f0d0c;
+  // Reference tokens (exact values)
+  --ref-ink: #0c0c0b;
+  --ref-ink-2: #151514;
+  --ref-ink-3: #1f1f1d;
+  --ref-bone: #eceae4;
+  --ref-bone-2: #c9c6be;
+  --ref-mute: #8c8a84;
+  --ref-dim: #3b3a36;
+  --ref-red: #ff4f2b;
 
-  --gray-100: oklch(96.7% 0.003 264.542);
-  --gray-200: oklch(92.8% 0.006 264.531);
-  --gray-300: oklch(87.2% 0.01 258.338);
-  --gray-400: oklch(70.7% 0.022 261.325);
-  --gray-500: oklch(55.1% 0.027 264.364);
-  --gray-600: oklch(44.6% 0.03 256.802);
-  --gray-700: oklch(37.3% 0.034 259.733);
-  --gray-800: oklch(27.8% 0.033 256.848);
-  --gray-900: oklch(21% 0.034 264.665);
+  // Semantic palette
+  --bg-primary: var(--ref-ink);
+  --bg-secondary: var(--ref-ink-2);
+  --bg-card: var(--ref-ink-2);
+  --bg-elevated: var(--ref-ink-3);
 
-  --gold-300: #fcd34d;
-  --gold-400: #fbbf24;
-  --gold-500: #b45309;
-  --gold-600: #92400e;
-  --orange-300: #fdba74;
-  --orange-400: #fb923c;
-  --orange-500: #c2410c;
-  --orange-600: #9a3412;
-  --rose-400: #fb7185;
-  --rose-500: #e11d48;
+  --text-primary: var(--ref-bone);
+  --text-secondary: var(--ref-bone-2);
+  --text-muted: var(--ref-mute);
 
-  --danger: oklch(70.4% 0.191 22.216);
+  --accent-primary: var(--ref-red);
+  --accent-secondary: var(--ref-red);
+  --accent-contrast: var(--ref-ink); // text on accent / bone fills
+  --accent-muted: #1f110e; // --red at 8% on --ink, as the reference uses for its error tint
+
+  --border-color: #2b2b29; // --line   (#eceae4 @ 14% on #0c0c0b)
+  --border-strong: #4b4a48; // --line-2 (#eceae4 @ 28% on #0c0c0b)
+  --border-dim: var(--ref-dim);
+
+  // Buttons: bone fill, ink label, accent on hover (reference .btn / .btn:before)
+  --button-bg: var(--ref-bone);
+  --button-fg: var(--ref-ink);
+  --button-bg-hover: var(--ref-red);
+  --button-fg-hover: var(--ref-ink);
+
+  // Legacy aliases used by the component styles, mapped onto the palette above
+  --ink: var(--text-primary);
+  --paper: var(--bg-primary);
+  --surface: var(--bg-card);
+  --surface-deep: var(--bg-secondary);
+
+  --gray-100: var(--text-primary);
+  --gray-200: var(--text-primary);
+  --gray-300: var(--text-secondary);
+  --gray-400: var(--text-muted);
+  --gray-500: var(--text-muted);
+  --gray-600: var(--text-muted);
+  --gray-700: var(--border-color);
+  --gray-800: var(--border-color);
+  --gray-900: var(--bg-elevated);
+
+  // One accent only: every former warm/brand hue resolves to the reference red.
+  --gold-300: var(--accent-primary);
+  --gold-400: var(--accent-primary);
+  --gold-500: var(--accent-primary);
+  --gold-600: var(--accent-primary);
+  --orange-300: var(--accent-primary);
+  --orange-400: var(--accent-primary);
+  --orange-500: var(--accent-primary);
+  --orange-600: var(--accent-primary);
+  --rose-400: var(--accent-primary);
+  --rose-500: var(--accent-primary);
+
+  --danger: var(--accent-primary);
+  --status-ok: #3ccf7d; // reference --ok, used only for the "available" indicator
 }

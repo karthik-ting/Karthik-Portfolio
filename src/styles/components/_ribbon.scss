@@ -1,0 +1,27 @@
+@use "../abstracts" as *;
+
+// Twisted-ribbon sculpture (canvas) that replaces the old editor-window mockup.
+// Fixed square aspect ratio, same footprint as the previous visual, so no layout shift.
+.ribbon {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.ribbon--compact {
+  width: 82%;
+  max-width: 22rem;
+
+  @include short {
+    max-width: 15rem;
+  }
+}
+
+.ribbon__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

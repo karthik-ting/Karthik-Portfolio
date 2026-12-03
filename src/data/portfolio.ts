@@ -65,21 +65,18 @@ export const education = [
   {
     school: "Pillai College of Engineering",
     degree: "B.Tech in Electronics and Computer Science",
-    score: "CGPI 6.99",
     period: "2021 — 2025",
     location: "Panvel, Maharashtra",
   },
   {
     school: "The South Indian Education Society",
     degree: "HSC, State Board of Maharashtra",
-    score: "86.17%",
     period: "2019 — 2021",
     location: "Mumbai, Maharashtra",
   },
   {
     school: "The Andhra Education Society High School",
     degree: "SSC, State Board of Maharashtra",
-    score: "78.80%",
     period: "2019",
     location: "Mumbai, Maharashtra",
   },

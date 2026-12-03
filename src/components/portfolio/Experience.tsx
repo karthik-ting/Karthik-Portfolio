@@ -109,9 +109,7 @@ export function Experience() {
                 <li key={e.school}>
                   <div>
                     <p className="edu-list__school">{e.school}</p>
-                    <p className="edu-list__degree">
-                      {e.degree} · <span className="edu-list__score">{e.score}</span>
-                    </p>
+                    <p className="edu-list__degree">{e.degree}</p>
                   </div>
                   <div className="edu-list__when">
                     <p className="edu-list__period">{e.period}</p>

@@ -217,7 +217,6 @@ function ProjectCover({ project, index }: { project: Project; index: number }) {
   const Icon = COVER_ICONS[index % COVER_ICONS.length]
   return (
     <div className="project-cover">
-      <div className="bg-grid project-cover__grid" aria-hidden="true" />
       <Icon
         className="project-cover__icon"
         size={192}

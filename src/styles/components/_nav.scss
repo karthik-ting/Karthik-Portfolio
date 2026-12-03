@@ -6,7 +6,7 @@
   top: 0;
   z-index: $z-nav;
   border-bottom: 1px solid transparent;
-  transition: background-color 500ms $ease, border-color 500ms $ease, backdrop-filter 500ms $ease;
+  transition: background-color 500ms $ease, border-color 500ms $ease;
 
   .nav-shell {
     position: relative;
@@ -14,10 +14,9 @@
     display: flex;
     align-items: center;
     padding: 0.25rem;
-    border: 1px solid fade($ink, 10%);
+    border: 1px solid $border-color;
     border-radius: $radius-full;
-    background-color: fade($paper, 70%);
-    @include glass(24px);
+    background-color: $bg-secondary;
   }
 
   .nav-tab {
@@ -43,14 +42,15 @@
     gap: 0.5rem;
     padding: 0.5rem 0.5rem 0.5rem 1rem;
     border-radius: $radius-full;
-    background-color: $ink;
+    background-color: $button-bg;
     @include text(sm);
-    font-weight: 600;
-    color: $paper;
-    @include transition-colors;
+    font-weight: 700;
+    color: $button-fg;
+    @include transition-colors(300ms);
 
     @include hover {
-      background-image: warm-gradient();
+      background-color: $button-bg-hover;
+      color: $button-fg-hover;
 
       .nav-cta__arrow {
         rotate: 45deg;
@@ -64,10 +64,9 @@
     @include center-grid;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid fade($ink, 15%);
+    border: 1px solid $border-strong;
     border-radius: $radius-full;
-    background-color: fade($ink, 5%);
-    @include glass(12px);
+    background-color: $bg-secondary;
 
     @include up(md) {
       display: none;
@@ -100,7 +99,7 @@
     height: 2px;
     transform-origin: left;
     scale: 0 1;
-    background-image: brand-gradient();
+    background-color: $accent-primary;
   }
 }
 
@@ -120,9 +119,9 @@
     align-items: baseline;
     justify-content: space-between;
     @include text(5xl);
-    font-weight: 700;
-    letter-spacing: $tracking-tight;
-    color: fade($ink, 70%);
+    @include headline;
+    text-transform: uppercase;
+    color: $text-muted;
   }
 
   @include up(md) {
@@ -131,10 +130,8 @@
 }
 
 .site-nav.is-scrolled {
-  background-color: color-mix(in oklab, #{$paper} 55%, transparent);
-  border-color: rgb(var(--fg-rgb) / 0.06);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
+  background-color: $bg-primary;
+  border-color: $border-color;
 }
 
 .site-nav__inner {
@@ -240,6 +237,7 @@
   height: 0.5rem;
   border-radius: $radius-full;
   background-color: $emerald-500;
+  box-shadow: 0 0 0 1px $bg-primary;
 }
 
 .site-nav .nav-cta__arrow {
@@ -250,18 +248,6 @@
   background-color: $paper;
   color: $ink;
   @include transition-transform(500ms);
-}
-
-.mobile-menu__glow {
-  position: absolute;
-  right: -6rem;
-  top: 33.333%;
-  width: 18rem;
-  height: 18rem;
-  border-radius: $radius-full;
-  background-color: fade($orange-600, 30%);
-  filter: blur(100px);
-  pointer-events: none;
 }
 
 .mobile-menu__label {
@@ -276,7 +262,7 @@
 .mobile-menu__item {
   overflow: hidden;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid fade($ink, 10%);
+  border-bottom: 1px solid $border-color;
 }
 
 .mobile-menu .mobile-link.is-active {
@@ -319,8 +305,14 @@
   @include center-grid;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid fade($ink, 15%);
+  border: 1px solid $border-strong;
   border-radius: $radius-full;
+  @include transition-colors;
+
+  @include hover {
+    border-color: $accent-primary;
+    color: $accent-primary;
+  }
 }
 
 .mobile-menu__clock {

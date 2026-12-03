@@ -189,7 +189,6 @@ export function Nav({ ready }: { ready: boolean }) {
         id="mobile-menu"
         className="mobile-menu"
       >
-        <div className="mobile-menu__glow" />
         <p className="mobile-meta mobile-menu__label">Menu</p>
 
         <ul className="mobile-menu__list">
@@ -200,7 +199,7 @@ export function Nav({ ready }: { ready: boolean }) {
                 onClick={(e) => go(e, `#${item.toLowerCase()}`)}
                 className={`mobile-link${active === item ? " is-active" : ""}`}
               >
-                <RollText text={item} gradient />
+                <RollText text={item} accent />
                 <span className="mobile-link__num">{pad(i)}</span>
               </a>
             </li>

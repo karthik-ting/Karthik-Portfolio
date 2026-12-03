@@ -54,13 +54,6 @@ export function Hero({ ready }: { ready: boolean }) {
             .to({}, { duration: 1.8 })
         })
 
-        gsap.to(".hero-name", {
-          backgroundPosition: "200% center",
-          duration: 6,
-          ease: "none",
-          repeat: -1,
-        })
-
         gsap.to(".hero-scroll svg", { y: 10, duration: 1, ease: "sine.inOut", yoyo: true, repeat: -1 })
 
         gsap.to(".hero-content", {
@@ -164,10 +157,6 @@ export function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <aside className="hero-card">
-          <div
-            className="hero-card__glow"
-            aria-hidden="true"
-          />
           <div className="hero-card__body">
             <span aria-hidden="true" className="hero-card__bar" />
             <div className="hero-card__head">

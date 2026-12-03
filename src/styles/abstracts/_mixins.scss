@@ -35,22 +35,39 @@
   line-height: list.nth($pair, 2);
 }
 
+// Archivo display face. $stretch drives the variable width axis.
+@mixin display($stretch: $stretch-display, $weight: null) {
+  font-family: $font-display;
+  font-stretch: $stretch;
+  font-optical-sizing: auto;
+  @if $weight {
+    font-weight: $weight;
+  }
+}
+
+// Bold, condensed editorial headline.
+@mixin headline($stretch: $stretch-headline) {
+  @include display($stretch, 800);
+  letter-spacing: $tracking-display;
+}
+
+// Small technical label (formerly monospace): Manrope with tabular figures.
 @mixin mono($size: xs) {
   font-family: $font-mono;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   @include text($size);
 }
 
-@mixin eyebrow($tracking: 0.35em) {
+@mixin eyebrow($tracking: $tracking-label) {
   @include mono(xs);
   text-transform: uppercase;
   letter-spacing: $tracking;
 }
 
-@mixin gradient-text($gradient: warm-gradient()) {
-  background-image: $gradient;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+// Solid accent text (replaces the old gradient-text helper).
+@mixin accent-text {
+  color: $accent-primary;
 }
 
 @mixin center-grid {
@@ -83,15 +100,10 @@
   max-width: $max;
 }
 
-@mixin card($radius: $radius-2xl, $bg-opacity: 70%) {
-  border: 1px solid fade($ink, 10%);
+@mixin card($radius: $radius-2xl) {
+  border: 1px solid $border-color;
   border-radius: $radius;
-  background-color: fade($surface, $bg-opacity);
-}
-
-@mixin glass($blur: 12px) {
-  -webkit-backdrop-filter: blur($blur);
-  backdrop-filter: blur($blur);
+  background-color: $bg-card;
 }
 
 @mixin avatar($size: 4rem) {
@@ -100,26 +112,41 @@
   width: $size;
   height: $size;
   border-radius: $radius-2xl;
-  background-image: linear-gradient(to bottom right in oklab, #{$gold-500}, #{$orange-500}, #{$rose-500});
-  color: $white;
-  font-weight: 700;
+  background-color: $accent-primary;
+  color: $accent-contrast;
+  @include display($stretch-display, 800);
   @include text(xl);
 }
 
+// Reference button: bone fill + ink label, flips to accent on hover.
 @mixin button-primary {
-  background-image: warm-gradient(to right, $gold-500, $orange-500);
-  color: $white;
-  font-weight: 600;
+  background-color: $button-bg;
+  color: $button-fg;
+  font-weight: 700;
+  transition: background-color 300ms $ease, color 300ms $ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $button-bg-hover;
+      color: $button-fg-hover;
+    }
+  }
 }
 
-@function shadow-lg($color: rgb(0 0 0 / 0.1)) {
-  @return 0 10px 15px -3px $color, 0 4px 6px -4px $color;
-}
-@function shadow-xl($color: rgb(0 0 0 / 0.1)) {
-  @return 0 20px 25px -5px $color, 0 8px 10px -6px $color;
-}
-@function shadow-2xl($color: rgb(0 0 0 / 0.25)) {
-  @return 0 25px 50px -12px $color;
+// Outlined secondary button: hairline border, fills bone on hover.
+@mixin button-outline {
+  border: 1px solid $border-strong;
+  color: $text-primary;
+  font-weight: 700;
+  transition: background-color 300ms $ease, color 300ms $ease, border-color 300ms $ease;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $text-primary;
+      background-color: $text-primary;
+      color: $bg-primary;
+    }
+  }
 }
 
 @mixin transition-colors($duration: $duration) {
@@ -136,7 +163,7 @@
 
 @mixin transition-all($duration: $duration) {
   transition-property: color, background-color, border-color, opacity, box-shadow, transform, translate, scale,
-    rotate, filter, backdrop-filter;
+    rotate, filter;
   transition-timing-function: $ease;
   transition-duration: $duration;
 }

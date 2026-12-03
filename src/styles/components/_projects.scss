@@ -35,16 +35,10 @@
     overflow: hidden;
     transform-origin: top;
     transform-style: preserve-3d;
-    border: 1px solid fade($ink, 10%);
+    border: 1px solid $border-color;
     border-radius: $radius-2xl;
     background-color: $surface;
-    box-shadow: shadow-2xl(fade($paper, 40%));
     @include transition-colors(300ms);
-
-    @include up(lg) {
-      background-color: fade($surface, 90%);
-      box-shadow: none;
-    }
   }
 
   .stack-shade {
@@ -62,7 +56,7 @@
   .project-card {
     @include hover {
       .project-inner {
-        border-color: fade($gold-500, 50%);
+        border-color: $accent-primary;
       }
 
       .project-media__img {
@@ -112,21 +106,17 @@
     position: absolute;
     bottom: 0.75rem;
     left: 1rem;
-    @include mono(5xl);
-    font-weight: 900;
-    color: fade($ink, 15%);
+    @include text(5xl);
+    @include display($stretch-headline, 800);
+    letter-spacing: $tracking-display;
+    color: $border-strong;
   }
 
   .project-cover {
     position: relative;
     height: 100%;
     overflow: hidden;
-    background-image: linear-gradient(
-      to bottom right in oklab,
-      #{fade($gold-500, 30%)},
-      #{fade($orange-500, 20%)},
-      #{fade($rose-500, 30%)}
-    );
+    background-color: $bg-elevated;
   }
 
   .project-body {
@@ -148,9 +138,13 @@
   @include transition-transform(700ms);
 }
 
+// Hover shade is a solid accent rule along the bottom edge rather than a gradient wash.
 .projects .project-media__shade {
-  @include fill;
-  background-image: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent, transparent);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: $accent-primary;
   opacity: 0;
   transition: opacity 300ms $ease;
 }
@@ -158,12 +152,10 @@
 .projects .project-link--github {
   gap: 0.5rem;
   padding-inline: 1rem;
-  border: 2px solid fade($ink, 70%);
-  background-color: fade($paper, 85%);
+  border: 1px solid $border-strong;
+  background-color: $bg-primary;
   font-weight: 700;
   color: $ink;
-  box-shadow: shadow-xl(fade($paper, 60%));
-  @include glass(12px);
 
   @include hover {
     translate: 0 -0.125rem;
@@ -180,14 +172,14 @@
 .projects .project-link--live {
   gap: 0.375rem;
   padding: 0 0.75rem 0 1rem;
-  background-image: warm-gradient();
-  font-weight: 800;
-  color: $paper;
-  box-shadow: 0 0 0 2px fade($ink, 80%), shadow-xl(fade($paper, 60%));
+  background-color: $accent-primary;
+  font-weight: 700;
+  color: $accent-contrast;
 
   @include hover {
     translate: 0 -0.125rem;
-    filter: brightness(1.1);
+    background-color: $button-bg;
+    color: $button-fg;
 
     .project-link__arrow {
       translate: 0.125rem -0.125rem;
@@ -195,7 +187,7 @@
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px $ink, shadow-xl(fade($paper, 60%));
+    box-shadow: 0 0 0 2px $paper, 0 0 0 4px $ink;
   }
 }
 
@@ -203,16 +195,11 @@
   @include transition-transform(300ms);
 }
 
-.projects .project-cover__grid {
-  @include fill;
-  opacity: 0.2;
-}
-
 .projects .project-cover__icon {
   position: absolute;
   right: -1.5rem;
   top: -1.5rem;
-  color: fade($ink, 10%);
+  color: $border-color;
   @include transition-transform(700ms);
 }
 
@@ -227,30 +214,35 @@
   span {
     padding: 0.125rem 0.5rem;
     border-radius: $radius-sm;
-    background-color: fade($paper, 40%);
+    background-color: $bg-primary;
     font-family: $font-mono;
     font-size: 10px;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: $tracking-wider;
-    color: fade($ink, 80%);
-    @include glass(8px);
+    color: $text-secondary;
   }
 }
 
 .projects .project-body__title {
   margin-bottom: 0.25rem;
   @include text(xl);
-  font-weight: 700;
+  @include display($stretch-display, 800);
+  letter-spacing: -0.01em;
+
+  a {
+    @include transition-colors;
+  }
 
   a:hover {
-    color: $gold-300;
+    color: $accent-primary;
   }
 }
 
 .projects .project-body__kind {
   margin-bottom: 1rem;
-  @include eyebrow(0.2em);
-  color: $orange-400;
+  @include eyebrow;
+  color: $accent-primary;
 }
 
 .projects .project-body__desc {
@@ -277,7 +269,7 @@
   width: 0.25rem;
   height: 0.25rem;
   border-radius: $radius-full;
-  background-color: $gold-400;
+  background-color: $accent-primary;
 }
 
 .projects .project-body__tags {
@@ -287,11 +279,10 @@
 
   li {
     padding: 0.25rem 0.625rem;
-    border: 1px solid fade($gold-500, 30%);
+    border: 1px solid $border-color;
     border-radius: $radius-md;
-    background-color: fade($gold-500, 10%);
+    background-color: $bg-elevated;
     @include mono(xs);
-    font-weight: 500;
-    color: $gold-300;
+    color: $text-secondary;
   }
 }

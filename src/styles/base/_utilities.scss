@@ -24,14 +24,6 @@
   filter: invert(1);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, #{$ink} 1px, transparent 1px),
-    linear-gradient(to bottom, #{$ink} 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

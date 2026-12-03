@@ -26,25 +26,43 @@ $rose-500: var(--rose-500);
 
 $danger: var(--danger);
 
-$white: #fff;
-$black: #000;
-$emerald-400: oklch(76.5% 0.177 163.223);
-$emerald-500: oklch(69.6% 0.17 162.48);
-$focus-outline: oklch(70.8% 0 0 / 0.5);
+$bg-primary: var(--bg-primary);
+$bg-secondary: var(--bg-secondary);
+$bg-card: var(--bg-card);
+$bg-elevated: var(--bg-elevated);
+$accent-primary: var(--accent-primary);
+$accent-secondary: var(--accent-secondary);
+$accent-muted: var(--accent-muted);
+$text-primary: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-muted: var(--text-muted);
+$border-color: var(--border-color);
+$border-strong: var(--border-strong);
+$border-dim: var(--border-dim);
+$accent-contrast: var(--accent-contrast);
+$button-bg: var(--button-bg);
+$button-fg: var(--button-fg);
+$button-bg-hover: var(--button-bg-hover);
+$button-fg-hover: var(--button-fg-hover);
 
-$editor-bg: #15110f;
-$editor-bar: #1f1916;
-$editor-border: #ffffff14;
-$editor-text: #e5e7eb;
-$editor-muted: #8b949e;
-$editor-line-number: #484f58;
-$editor-red: #ff5f57;
-$editor-yellow: #febc2e;
-$editor-green: #28c840;
-$editor-success: #a5e844;
+$white: var(--text-primary);
+$black: var(--bg-primary);
+$emerald-400: var(--status-ok);
+$emerald-500: var(--status-ok);
+$focus-outline: var(--accent-primary);
 
-$font-sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-$font-mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+
+// Archivo (variable: weight 100-900, width 62-125%) for display; Manrope for everything else.
+// $font-mono is kept as a token name for code/time labels, but resolves to Manrope with
+// tabular figures applied where it is used, so the site carries no monospace typography.
+$font-display: var(--font-display), "Archivo", "Helvetica Neue", Arial, sans-serif;
+$font-sans: var(--font-sans), "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-mono: $font-sans;
+
+// Archivo width axis (font-stretch). Headlines run condensed; small display bits stay near normal.
+$stretch-headline: 72%;
+$stretch-display: 84%;
+$stretch-ui: 100%;
 
 $font-sizes: (
   xs: (0.75rem, 1.3333),
@@ -67,6 +85,8 @@ $leading-snug: 1.375;
 $leading-relaxed: 1.625;
 
 $tracking-tight: -0.025em;
+$tracking-display: -0.02em;
+$tracking-label: 0.14em;
 $tracking-wider: 0.05em;
 $tracking-widest: 0.1em;
 

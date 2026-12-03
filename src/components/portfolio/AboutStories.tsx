@@ -6,7 +6,8 @@ import { gsap, useGSAP, SplitText, ScrollTrigger, Observer, scrollToTarget } fro
 import { INITIALS, LOCATION, NAME, TITLE, deviconUrl } from "@/data/portfolio"
 import { CvLink } from "./CvLink"
 import { LocalTime } from "./socialLinks"
-import { LINES, MOTTO, pillars, stack, strengths } from "./aboutData"
+import { RibbonScene } from "./RibbonScene"
+import { MOTTO, pillars, stack, strengths } from "./aboutData"
 
 const STORIES = [
   { label: "about.cpp", duration: 6.5 },
@@ -47,22 +48,15 @@ export function AboutStories() {
 
       const q = (i: number, sel: string) => slides[i].querySelectorAll<HTMLElement>(sel)
       const ENTER: ((i: number) => gsap.core.Timeline)[] = [
-        (i) => {
-          const t = gsap.timeline()
-          t.set(q(i, ".st-compiled"), { autoAlpha: 0 })
-            .set(q(i, ".st-compiling"), { autoAlpha: 1 })
-            .set(q(i, ".st-dot"), { backgroundColor: "#febc2e" })
-            .set(q(i, ".st-line"), { clipPath: "inset(0% 100% 0% 0%)" })
-          q(i, ".st-line").forEach((line) => {
-            const chars = Math.max(1, (line.textContent ?? "").length)
-            t.to(line, { clipPath: "inset(0% 0% 0% 0%)", ease: `steps(${chars})`, duration: chars * 0.016 })
-          })
-          return t
-            .to(q(i, ".st-compiling"), { autoAlpha: 0, duration: 0.15 })
-            .to(q(i, ".st-compiled"), { autoAlpha: 1, duration: 0.15 }, "<")
-            .to(q(i, ".st-dot"), { backgroundColor: "#a5e844", duration: 0.15 }, "<")
-            .fromTo(q(i, ".st-hint"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4 })
-        },
+        (i) =>
+          gsap
+            .timeline()
+            .fromTo(
+              q(i, ".ribbon"),
+              { autoAlpha: 0, scale: 0.9 },
+              { autoAlpha: 1, scale: 1, duration: 1.1, ease: "expo.out" },
+            )
+            .fromTo(q(i, ".st-hint"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4 }, "-=0.6"),
         (i) =>
           gsap
             .timeline()
@@ -279,29 +273,7 @@ export function AboutStories() {
 
         <section className="story story--code" aria-label={`1 of ${STORIES.length}: about.cpp`}>
           <div className="story__bg story__bg--code" />
-          <div className="st-editor">
-            <div className="st-editor__bar">
-              <span className="st-editor__light st-editor__light--red" />
-              <span className="st-editor__light st-editor__light--yellow" />
-              <span className="st-editor__light st-editor__light--green" />
-              <span className="st-editor__file">about.cpp</span>
-              <span className="st-editor__status">
-                <span className="st-dot" />
-                <span className="st-compiling">Compiling…</span>
-                <span className="st-compiled">Compiled</span>
-              </span>
-            </div>
-            <pre className="st-editor__code" aria-hidden="true">
-              <code>
-                {LINES.map((line, i) => (
-                  <span key={i} className="st-line">
-                    <span className="st-line__num">{i + 1}</span>
-                    {line}
-                  </span>
-                ))}
-              </code>
-            </pre>
-          </div>
+          <RibbonScene className="ribbon--compact" entrance={false} />
           <p className="st-hint">
             Clean data, clean code. Swipe to see what it renders →
           </p>
@@ -364,14 +336,7 @@ export function AboutStories() {
               fill="none"
               aria-hidden="true"
             >
-              <defs>
-                <linearGradient id="st-grad" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
-                  <stop offset="0%" stopColor="#fbbf24" />
-                  <stop offset="50%" stopColor="#fb923c" />
-                  <stop offset="100%" stopColor="#fb7185" />
-                </linearGradient>
-              </defs>
-              <path className="st-path" d="M2 0 V100" stroke="url(#st-grad)" strokeWidth="3" />
+              <path className="st-path" d="M2 0 V100" strokeWidth="3" />
             </svg>
             <ol className="story__step-list">
               {pillars.map(({ Icon, title, text }) => (
